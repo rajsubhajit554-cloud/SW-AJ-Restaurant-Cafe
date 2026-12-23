@@ -28,15 +28,15 @@
     setTimeout(dismissPreloader, 1500);
 })();
 
-// Navbar Scroll Effect
+// Navbar Scroll Effect (cached element + toggle only on state change)
+const cachedNavbar = document.querySelector('.navbar');
+let isNavbarScrolled = false;
 window.addEventListener('scroll', () => {
-    const navbar = document.querySelector('.navbar');
-    if (navbar) {
-        if (window.scrollY > 50) {
-            navbar.classList.add('navbar-scrolled');
-        } else {
-            navbar.classList.remove('navbar-scrolled');
-        }
+    if (!cachedNavbar) return;
+    const shouldScroll = window.scrollY > 50;
+    if (shouldScroll !== isNavbarScrolled) {
+        isNavbarScrolled = shouldScroll;
+        cachedNavbar.classList.toggle('navbar-scrolled', shouldScroll);
     }
 }, { passive: true });
 
@@ -762,7 +762,7 @@ if (modalTimingBtn && modalOrderTimingsSection && modalBody) {
             modalTimingBtn.title = 'Scroll back to Top (উপরে ফিরে যান)';
         } else {
             modalTimingBtn.classList.remove('at-bottom');
-            if (modalTimingIcon) modalTimingIcon.className = 'fas fa-clock';
+            if (modalTimingIcon) modalTimingIcon.className = 'fas fa-arrow-down';
             if (modalTimingText) modalTimingText.innerText = 'Timings';
             modalTimingBtn.title = 'Order Timings (অর্ডার সময়সূচী)';
         }
