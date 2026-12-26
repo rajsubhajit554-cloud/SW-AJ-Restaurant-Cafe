@@ -124,92 +124,92 @@
     stroke: #E8964A;
 }
 
-/* ---------- Girl Walk Cycle (0.65s per stride) ---------- */
+/* ---------- Girl Walk Cycle (0.95s calm stride) ---------- */
 .gd-girl-upper {
     transform-origin: 48px 54px;
-    animation: gdGirlBob 0.325s ease-in-out infinite;
+    animation: gdGirlBob 0.475s ease-in-out infinite;
 }
 
 .gd-girl-hair {
     transform-origin: 44px 36px;
-    animation: gdHairSway 0.65s ease-in-out infinite;
+    animation: gdHairSway 0.95s ease-in-out infinite;
 }
 
 .gd-girl-pompom {
     transform-origin: 28px 18px;
-    animation: gdPomBob 0.325s ease-in-out infinite;
+    animation: gdPomBob 0.475s ease-in-out infinite;
 }
 
 .gd-girl-leg-front {
     transform-origin: 47px 66px;
-    animation: gdLegFront 0.65s ease-in-out infinite;
+    animation: gdLegFront 0.95s ease-in-out infinite;
 }
 
 .gd-girl-leg-back {
     transform-origin: 45px 66px;
-    animation: gdLegBack 0.65s ease-in-out infinite;
+    animation: gdLegBack 0.95s ease-in-out infinite;
 }
 
 .gd-girl-arm {
     transform-origin: 51px 42px;
-    animation: gdArmSwing 0.65s ease-in-out infinite;
+    animation: gdArmSwing 0.95s ease-in-out infinite;
 }
 
 .gd-girl-shadow {
     transform-origin: 47px 96px;
-    animation: gdShadowBob 0.325s ease-in-out infinite;
+    animation: gdShadowBob 0.475s ease-in-out infinite;
 }
 
-/* ---------- Poodle Dog Walk Cycle (0.48s energetic trot) ---------- */
+/* ---------- Poodle Dog Walk Cycle (0.72s calm trot) ---------- */
 .gd-dog-body {
     transform-origin: 102px 76px;
-    animation: gdDogBob 0.24s ease-in-out infinite;
+    animation: gdDogBob 0.36s ease-in-out infinite;
 }
 
 .gd-dog-head {
     transform-origin: 115px 68px;
-    animation: gdDogHeadBob 0.48s ease-in-out infinite;
+    animation: gdDogHeadBob 0.72s ease-in-out infinite;
 }
 
 .gd-dog-tail {
     transform-origin: 84px 74px;
-    animation: gdDogTailWag 0.3s ease-in-out infinite;
+    animation: gdDogTailWag 0.45s ease-in-out infinite;
 }
 
 .gd-dog-ear {
     transform-origin: 113px 61px;
-    animation: gdDogEarFlop 0.48s ease-in-out infinite;
+    animation: gdDogEarFlop 0.72s ease-in-out infinite;
 }
 
 .gd-dog-leg-fl {
     transform-origin: 111px 79px;
-    animation: gdDogLegA 0.48s ease-in-out infinite;
+    animation: gdDogLegA 0.72s ease-in-out infinite;
 }
 
 .gd-dog-leg-fr {
     transform-origin: 114px 79px;
-    animation: gdDogLegB 0.48s ease-in-out infinite;
+    animation: gdDogLegB 0.72s ease-in-out infinite;
 }
 
 .gd-dog-leg-bl {
     transform-origin: 89px 79px;
-    animation: gdDogLegB 0.48s ease-in-out infinite;
+    animation: gdDogLegB 0.72s ease-in-out infinite;
 }
 
 .gd-dog-leg-br {
     transform-origin: 93px 79px;
-    animation: gdDogLegA 0.48s ease-in-out infinite;
+    animation: gdDogLegA 0.72s ease-in-out infinite;
 }
 
 .gd-dog-shadow {
     transform-origin: 102px 96px;
-    animation: gdShadowBob 0.24s ease-in-out infinite;
+    animation: gdShadowBob 0.36s ease-in-out infinite;
 }
 
 /* ---------- Dynamic Leash Sway ---------- */
 .gd-leash {
     transform-origin: 64px 56px;
-    animation: gdLeashSway 0.65s ease-in-out infinite;
+    animation: gdLeashSway 0.95s ease-in-out infinite;
 }
 
 /* ---------- Keyframes ---------- */

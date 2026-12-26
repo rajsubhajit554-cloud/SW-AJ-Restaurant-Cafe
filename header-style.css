@@ -45,8 +45,17 @@
     mask-repeat: no-repeat;
     -webkit-mask-position: 100% 0;
     mask-position: 100% 0;
-    animation: revealTextWipeFeather 14s linear infinite !important;
+    animation: revealTextWipeFeather 22s linear infinite !important;
     will-change: mask-position, -webkit-mask-position, opacity;
+}
+
+/* Slow down synced header run icon & greeting text together */
+.animated-football-header {
+    animation-duration: 22s !important;
+}
+
+.rath-yatra-header-text {
+    animation-duration: 22s !important;
 }
 
 @keyframes revealTextWipeFeather {
