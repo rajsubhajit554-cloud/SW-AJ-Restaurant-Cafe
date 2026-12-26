@@ -15,6 +15,17 @@
 }
 
 @media (max-width: 768px) {
+    /* Mobile uses finger swipe instead of left/right click zones */
+    .hero {
+        touch-action: pan-y;
+        user-select: none;
+        -webkit-user-select: none;
+    }
+
+    .hero-nav-zone {
+        pointer-events: none;
+    }
+
     /* Remove expensive full-screen backdrop-filter blurs on budget mobile GPUs
        while keeping the exact same dark translucent visual appearance */
     .navbar,

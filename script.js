@@ -213,6 +213,41 @@ if (bannerImages.length > 0) {
     startBannerTimer();
 }
 
+// Mobile finger swipe on hero banner (PC keeps left/right click zones)
+const heroSectionEl = document.querySelector('.hero');
+if (heroSectionEl && bannerImages.length > 1) {
+    let swipeStartX = 0;
+    let swipeStartY = 0;
+    let isSwiping = false;
+    const SWIPE_THRESHOLD = 45;
+
+    heroSectionEl.addEventListener('touchstart', (e) => {
+        if (!e.touches || e.touches.length !== 1) return;
+        swipeStartX = e.touches[0].clientX;
+        swipeStartY = e.touches[0].clientY;
+        isSwiping = true;
+    }, { passive: true });
+
+    heroSectionEl.addEventListener('touchend', (e) => {
+        if (!isSwiping || !e.changedTouches || e.changedTouches.length !== 1) return;
+        isSwiping = false;
+        const dx = e.changedTouches[0].clientX - swipeStartX;
+        const dy = e.changedTouches[0].clientY - swipeStartY;
+        // Only trigger when horizontal swipe is dominant (so normal vertical scroll works untouched)
+        if (Math.abs(dx) >= SWIPE_THRESHOLD && Math.abs(dx) > Math.abs(dy) * 1.2) {
+            const step = dx < 0 ? 1 : -1;
+            currentImageIndex = (currentImageIndex + step + bannerImages.length) % bannerImages.length;
+            transitionToBannerImage(currentImageIndex);
+            startBannerTimer();
+        }
+    }, { passive: true });
+
+    heroSectionEl.addEventListener('touchcancel', () => {
+        isSwiping = false;
+    }, { passive: true });
+}
+
+// PC click zones restored exactly as before
 if (leftZone && bannerImages.length > 1) {
     leftZone.addEventListener('click', () => {
         const prevIndex = (currentImageIndex - 1 + bannerImages.length) % bannerImages.length;
@@ -232,7 +267,6 @@ if (rightZone && bannerImages.length > 1) {
 }
 
 // Pause hero video decoder when tab is hidden or scrolled out of view (saves RAM on 2GB phones)
-const heroSectionEl = document.querySelector('.hero');
 document.addEventListener('visibilitychange', () => {
     const activeEl = bannerImages[currentImageIndex];
     if (!activeEl || activeEl.tagName !== 'VIDEO') return;
