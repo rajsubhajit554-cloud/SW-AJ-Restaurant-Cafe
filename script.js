@@ -78,7 +78,7 @@ window.addEventListener('scroll', () => {
 }, { passive: true });
 
 // Reveal Elements on Scroll — throttled via requestAnimationFrame for smoothness
-const revealElements = document.querySelectorAll('.reviews-slider-container, .vibe-text, .contact-container, .main-menu-section');
+const revealElements = document.querySelectorAll('.reviews-slider-container, .contact-container, .main-menu-section');
 
 let revealScheduled = false;
 const revealOnScroll = () => {
